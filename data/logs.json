@@ -1,0 +1,14 @@
+[
+  {
+    "action": "system_startup",
+    "actor": "System",
+    "actorName": "System",
+    "actorRank": "System",
+    "details": {
+      "version": "1.0.0",
+      "environment": "development"
+    },
+    "timestamp": "2025-01-01T00:00:00.000Z",
+    "id": "LOG-1735689600000-abc123"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "W-0001",
+    "type": "Glock 17",
+    "serial": "SN123456",
+    "assigned_to": null,
+    "division": "GSP",
+    "status": "Available",
+    "notes": "Standard issue sidearm",
+    "history": [
+      {
+        "action": "created",
+        "by": "X-00A",
+        "date": "2025-01-01T00:00:00.000Z",
+        "notes": "Weapon added to inventory"
+      }
+    ]
+  },
+  {
+    "id": "W-0002",
+    "type": "AR-15",
+    "serial": "SN789012",
+    "assigned_to": null,
+    "division": "GSP",
+    "status": "Available",
+    "notes": "Patrol rifle with tactical light",
+    "history": [
+      {
+        "action": "created",
+        "by": "X-00A",
+        "date": "2025-01-01T00:00:00.000Z",
+        "notes": "Weapon added to inventory"
+      }
+    ]
+  },
+  {
+    "id": "W-0003",
+    "type": "Shotgun",
+    "serial": "SN345678",
+    "assigned_to": null,
+    "division": "GSP",
+    "status": "Available",
+    "notes": "12-gauge shotgun for breaching",
+    "history": [
+      {
+        "action": "created",
+        "by": "X-00A",
+        "date": "2025-01-01T00:00:00.000Z",
+        "notes": "Weapon added to inventory"
+      }
+    ]
+  }
+]

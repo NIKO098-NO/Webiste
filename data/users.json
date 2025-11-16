@@ -1,0 +1,42 @@
+[
+  {
+    "callsign": "X-00A",
+    "password": "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIeWEHK.5G",
+    "name": "Gramps",
+    "rank": "Director",
+    "division": "GSP",
+    "badge": "D-001",
+    "status": "Active",
+    "joined": "2025-01-01",
+    "permissions": [
+      "manage_users",
+      "manage_assets",
+      "view_logs",
+      "deploy_changes",
+      "assign_assets",
+      "update_status",
+      "view_roster",
+      "request_assets"
+    ]
+  },
+  {
+    "callsign": "X-00B",
+    "password": "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIeWEHK.5G",
+    "name": "Zach",
+    "rank": "Director",
+    "division": "GSP",
+    "badge": "D-002",
+    "status": "Active",
+    "joined": "2025-01-01",
+    "permissions": [
+      "manage_users",
+      "manage_assets",
+      "view_logs",
+      "deploy_changes",
+      "assign_assets",
+      "update_status",
+      "view_roster",
+      "request_assets"
+    ]
+  }
+]

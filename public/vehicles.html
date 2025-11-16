@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERLC Database - Vehicle Fleet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="table-container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="vehicleDivisionFilter">Division</label>
+                    <select id="vehicleDivisionFilter">
+                        <option value="">All Divisions</option>
+                        <option value="GSP">GSP</option>
+                        <option value="SCSO">SCSO</option>
+                        <option value="DOT">DOT</option>
+                        <option value="FIRE">FIRE</option>
+                        <option value="EMS">EMS</option>
+                        <option value="DOC">DOC</option>
+                        <option value="CIVILIAN">CIVILIAN</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="vehicleConditionFilter">Condition</label>
+                    <select id="vehicleConditionFilter">
+                        <option value="">All Conditions</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Poor">Poor</option>
+                        <option value="Out of Service">Out of Service</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="vehicleAssignedFilter">Assigned To</label>
+                    <input type="text" id="vehicleAssignedFilter" placeholder="Callsign">
+                </div>
+                <div class="filter-actions">
+                    <button id="addVehicleBtn" class="btn btn-primary">Add Vehicle</button>
+                    <button id="refreshVehiclesBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="vehicleSearchInput" class="search-input" placeholder="Search by unit, model, or plate...">
+        </div>
+
+        <!-- Vehicles Table -->
+        <table id="vehiclesTable" class="table">
+            <thead>
+                <tr>
+                    <th>Unit</th>
+                    <th>Model</th>
+                    <th>Plate</th>
+                    <th>Division</th>
+                    <th>Condition</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="vehiclesTableBody">
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem;">
+                        <div class="loading-spinner"></div>
+                        Loading vehicles...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div id="vehiclesEmptyState" class="empty-state hidden">
+            <div class="empty-state-icon">🚗</div>
+            <h3>No vehicles found</h3>
+            <p>No vehicles match your current filters.</p>
+            <button id="clearVehicleFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/vehicles.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERLC Database - Weapons Inventory</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="table-container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="weaponDivisionFilter">Division</label>
+                    <select id="weaponDivisionFilter">
+                        <option value="">All Divisions</option>
+                        <option value="GSP">GSP</option>
+                        <option value="SCSO">SCSO</option>
+                        <option value="DOT">DOT</option>
+                        <option value="FIRE">FIRE</option>
+                        <option value="EMS">EMS</option>
+                        <option value="DOC">DOC</option>
+                        <option value="CIVILIAN">CIVILIAN</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="weaponStatusFilter">Status</label>
+                    <select id="weaponStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Issued">Issued</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Out of Service">Out of Service</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="weaponAssignedFilter">Assigned To</label>
+                    <input type="text" id="weaponAssignedFilter" placeholder="Callsign">
+                </div>
+                <div class="filter-actions">
+                    <button id="addWeaponBtn" class="btn btn-primary">Add Weapon</button>
+                    <button id="refreshWeaponsBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="weaponSearchInput" class="search-input" placeholder="Search by type, serial, or ID...">
+        </div>
+
+        <!-- Weapons Table -->
+        <table id="weaponsTable" class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Serial</th>
+                    <th>Division</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="weaponsTableBody">
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem;">
+                        <div class="loading-spinner"></div>
+                        Loading weapons...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div id="weaponsEmptyState" class="empty-state hidden">
+            <div class="empty-state-icon">🔫</div>
+            <h3>No weapons found</h3>
+            <p>No weapons match your current filters.</p>
+            <button id="clearWeaponFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/weapons.js"></script>
+</body>
+</html>

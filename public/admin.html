@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERLC Database - Admin Panel</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Navigation -->
+        <div class="admin-nav">
+            <button id="userManagementTab" class="admin-nav-btn active">User Management</button>
+            <button id="systemLogsTab" class="admin-nav-btn">System Logs</button>
+            <button id="systemStatsTab" class="admin-nav-btn">System Statistics</button>
+        </div>
+
+        <!-- User Management Tab -->
+        <div id="userManagementContent" class="admin-content active">
+            <div class="admin-section">
+                <h2>User Management</h2>
+                <p>Manage user accounts, permissions, and access levels</p>
+
+                <div class="admin-actions">
+                    <button id="addUserAdminBtn" class="btn btn-primary">Add New User</button>
+                    <button id="refreshUsersAdminBtn" class="btn btn-secondary">Refresh List</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="adminUsersTable" class="table">
+                        <thead>
+                            <tr>
+                                <th>Callsign</th>
+                                <th>Name</th>
+                                <th>Rank</th>
+                                <th>Division</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem;">
+                                    <div class="loading-spinner"></div>
+                                    Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Logs Tab -->
+        <div id="systemLogsContent" class="admin-content">
+            <div class="admin-section">
+                <h2>System Logs</h2>
+                <p>View audit trail and system activity</p>
+
+                <!-- Log Filters -->
+                <div class="filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="logActorFilter">Actor</label>
+                            <select id="logActorFilter">
+                                <option value="">All Actors</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="logActionFilter">Action</label>
+                            <select id="logActionFilter">
+                                <option value="">All Actions</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="logDateFrom">From Date</label>
+                            <input type="date" id="logDateFrom">
+                        </div>
+                        <div class="filter-group">
+                            <label for="logDateTo">To Date</label>
+                            <input type="date" id="logDateTo">
+                        </div>
+                        <div class="filter-actions">
+                            <button id="applyLogFiltersBtn" class="btn btn-primary">Apply Filters</button>
+                            <button id="clearLogFiltersBtn" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="logsTable" class="table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Actor</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem;">
+                                    <div class="loading-spinner"></div>
+                                    Loading logs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Statistics Tab -->
+        <div id="systemStatsContent" class="admin-content">
+            <div class="admin-section">
+                <h2>System Statistics</h2>
+                <p>Overview of system usage and activity</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 id="totalUsersStat">-</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔫</div>
+                        <div class="stat-content">
+                            <h3 id="totalWeaponsStat">-</h3>
+                            <p>Total Weapons</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚗</div>
+                        <div class="stat-content">
+                            <h3 id="totalVehiclesStat">-</h3>
+                            <p>Total Vehicles</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-content">
+                            <h3 id="totalLogsStat">-</h3>
+                            <p>Total Log Entries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-details">
+                    <div class="stats-section">
+                        <h3>Users by Rank</h3>
+                        <div id="usersByRankChart" class="chart-placeholder">
+                            <div class="loading-spinner"></div>
+                            Loading chart...
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h3>Recent Activity Summary</h3>
+                        <div id="activitySummary" class="activity-summary">
+                            <div class="loading-spinner"></div>
+                            Loading summary...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

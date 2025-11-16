@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERLC Database - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h2>ERLC Database</h2>
+            </div>
+            <div class="navbar-user">
+                <span id="userInfo">Loading...</span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a></li>
+                <li><a href="#roster" class="nav-link" data-page="roster">
+                    <span class="nav-icon">👥</span> Member Roster
+                </a></li>
+                <li><a href="#weapons" class="nav-link" data-page="weapons">
+                    <span class="nav-icon">🔫</span> Weapons
+                </a></li>
+                <li><a href="#vehicles" class="nav-link" data-page="vehicles">
+                    <span class="nav-icon">🚗</span> Vehicles
+                </a></li>
+                <li id="adminLink" class="hidden"><a href="#admin" class="nav-link" data-page="admin">
+                    <span class="nav-icon">⚙️</span> Admin Panel
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to the ERLC Database Management System</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3 id="totalUsers">-</h3>
+                                <p>Total Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔫</div>
+                            <div class="stat-content">
+                                <h3 id="totalWeapons">-</h3>
+                                <p>Total Weapons</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚗</div>
+                            <div class="stat-content">
+                                <h3 id="totalVehicles">-</h3>
+                                <p>Total Vehicles</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-content">
+                                <h3 id="recentLogs">-</h3>
+                                <p>Recent Activities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div id="recentActivityList" class="activity-list">
+                            <div class="activity-item loading">
+                                <div class="activity-spinner"></div>
+                                Loading recent activity...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="navigateToPage('roster')">
+                                <span class="btn-icon">👥</span>
+                                View Roster
+                            </button>
+                            <button class="btn btn-primary" onclick="navigateToPage('weapons')">
+                                <span class="btn-icon">🔫</span>
+                                Manage Weapons
+                            </button>
+                            <button class="btn btn-primary" onclick="navigateToPage('vehicles')">
+                                <span class="btn-icon">🚗</span>
+                                Manage Vehicles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roster Page -->
+            <div id="rosterPage" class="page">
+                <div class="page-header">
+                    <h1>Member Roster</h1>
+                    <p>Manage department personnel</p>
+                </div>
+                <div id="rosterContent">
+                    <div class="loading-spinner"></div>
+                    Loading roster...
+                </div>
+            </div>
+
+            <!-- Weapons Page -->
+            <div id="weaponsPage" class="page">
+                <div class="page-header">
+                    <h1>Weapons Inventory</h1>
+                    <p>Manage department weapons and assignments</p>
+                </div>
+                <div id="weaponsContent">
+                    <div class="loading-spinner"></div>
+                    Loading weapons...
+                </div>
+            </div>
+
+            <!-- Vehicles Page -->
+            <div id="vehiclesPage" class="page">
+                <div class="page-header">
+                    <h1>Vehicle Fleet</h1>
+                    <p>Manage department vehicles and assignments</p>
+                </div>
+                <div id="vehiclesContent">
+                    <div class="loading-spinner"></div>
+                    Loading vehicles...
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <div id="adminPage" class="page">
+                <div class="page-header">
+                    <h1>Admin Panel</h1>
+                    <p>System administration and user management</p>
+                </div>
+                <div id="adminContent">
+                    <div class="loading-spinner"></div>
+                    Loading admin panel...
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals will be dynamically inserted here -->
+    <div id="modalContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/roster.js"></script>
+    <script src="js/weapons.js"></script>
+    <script src="js/vehicles.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERLC Database - Member Roster</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="table-container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="divisionFilter">Division</label>
+                    <select id="divisionFilter">
+                        <option value="">All Divisions</option>
+                        <option value="GSP">GSP</option>
+                        <option value="SCSO">SCSO</option>
+                        <option value="DOT">DOT</option>
+                        <option value="FIRE">FIRE</option>
+                        <option value="EMS">EMS</option>
+                        <option value="DOC">DOC</option>
+                        <option value="CIVILIAN">CIVILIAN</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rankFilter">Rank</label>
+                    <select id="rankFilter">
+                        <option value="">All Ranks</option>
+                        <option value="Director">Director</option>
+                        <option value="Commander">Commander</option>
+                        <option value="Lieutenant">Lieutenant</option>
+                        <option value="Sergeant">Sergeant</option>
+                        <option value="Corporal">Corporal</option>
+                        <option value="Officer">Officer</option>
+                        <option value="Cadet">Cadet</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="LOA">LOA</option>
+                        <option value="Suspended">Suspended</option>
+                        <option value="Terminated">Terminated</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button id="addUserBtn" class="btn btn-primary">Add Member</button>
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by name or callsign...">
+        </div>
+
+        <!-- Roster Table -->
+        <table id="rosterTable" class="table">
+            <thead>
+                <tr>
+                    <th>Callsign</th>
+                    <th>Name</th>
+                    <th>Rank</th>
+                    <th>Division</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="rosterTableBody">
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem;">
+                        <div class="loading-spinner"></div>
+                        Loading roster...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-state-icon">👥</div>
+            <h3>No members found</h3>
+            <p>No members match your current filters.</p>
+            <button id="clearFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/roster.js"></script>
+</body>
+</html>
